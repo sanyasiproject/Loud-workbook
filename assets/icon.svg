@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="The Out Loud Workbook">
+  <rect width="512" height="512" rx="104" fill="#1A1F2B"/>
+  <line x1="112" y1="196" x2="400" y2="196" stroke="#6E6A66" stroke-width="26" stroke-linecap="round"/>
+  <line x1="112" y1="196" x2="400" y2="196" stroke="#B92D26" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+  <path d="M126 330 L214 412 L392 214" fill="none" stroke="#B92D26" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

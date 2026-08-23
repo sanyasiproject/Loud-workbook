@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Out Loud Workbook</title>
+<meta name="description" content="A 24-week spoken-English course for working engineers: 24 grammar patterns, 408 correction drills, a 34-situation phrasebook, 30 read-aloud scripts and a 400-word collocation deck.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F4F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171C" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Out Loud Workbook">
+<meta property="og:description" content="Speak first, then think. Fifteen minutes a day of spoken-English practice for working engineers.">
+
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="wordmark">
+      <span class="mk">The Out <em>Loud</em> Workbook</span>
+      <span class="sub">Speak first, then think</span>
+    </div>
+    <div class="streak">
+      <div class="cell"><b id="dayN">1</b><span id="dayLabel">of 120</span></div>
+    </div>
+    <div class="controls">
+      <button class="ghost" id="themeBtn" aria-label="Switch colour theme">Theme: Auto</button>
+      <button class="ghost" id="resetBtn">Reset</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="nav" aria-label="Sections">
+    <ul class="nav-list" id="navList"></ul>
+
+  </nav>
+
+  <main class="main">
+
+    <!-- ============ TODAY ============ -->
+    <section class="view" id="v-today" aria-labelledby="h-today">
+      <p class="eyebrow" id="todayDate">Session 1 of 120</p>
+      <h2 id="h-today"><span id="todayTitle">Stop adding -ing</span></h2>
+      <p class="standfirst" id="todayStand"></p>
+
+      <div class="week-banner" id="weekBanner"></div>
+
+      <div class="card">
+        <div class="card-head"><span class="stepnum">Step 1</span><h3>Warm up</h3><span class="tick">2 min</span></div>
+        <div id="warmup"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="stepnum">Step 2</span><h3>The pattern</h3><span class="tick">3 min</span></div>
+        <div id="patternToday"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="stepnum">Step 3</span><h3>Five corrections</h3><span class="tick">4 min</span></div>
+        <p class="standfirst" style="font-size:15px;margin-bottom:16px" id="drillsNote"></p>
+        <div id="todayDrills"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="stepnum">Step 4</span><h3>Your speaking turn</h3><span class="tick" id="speakLen">1.5 min</span></div>
+        <div class="prompt-box"><p id="todayPrompt"></p></div>
+        <div class="timer">
+          <span class="clock" id="clock">1:30</span>
+          <div class="btn-row">
+            <button class="btn" id="timerBtn">Start</button>
+            <button class="btn alt sm" id="timerReset">Reset</button>
+          </div>
+        </div>
+        <p class="standfirst" style="font-size:15px;margin:16px 0 0">No stopping, no restarting a sentence. Wrong grammar spoken fluently beats perfect grammar never finished.</p>
+      </div>
+
+      <div class="card" id="shadowCard">
+        <div class="card-head"><span class="stepnum">Step 5</span><h3>Shadow the script</h3><span class="tick">4 min</span></div>
+        <p class="standfirst" style="font-size:15px;margin-bottom:16px">Read it aloud twice: once as written, playing both people. Then cover your lines and improvise them.</p>
+        <div id="todayScript"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="stepnum">Step 6</span><h3>Phrases to use this week</h3><span class="tick" id="phraseSetName"></span></div>
+        <p class="standfirst" style="font-size:15px;margin-bottom:14px">Say each one out loud, then say it again with details from your own work.</p>
+        <div id="todayPhrases"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="stepnum">Step 7</span><h3>Five phrases to own</h3><span class="tick">3 min</span></div>
+        <div id="todayWords"></div>
+      </div>
+
+      <div class="card" style="border-color:var(--rule-strong)">
+        <div class="btn-row">
+          <button class="btn" id="finishBtn" data-mode="finish">Finish and start session 2</button>
+          <button class="btn alt sm" id="backBtn" style="display:none">Previous session</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROGRAMME ============ -->
+    <section class="view" id="v-programme" aria-labelledby="h-programme">
+      <p class="eyebrow" id="progEyebrow">One hundred and twenty sessions</p>
+      <h2 id="h-programme">The twenty-four weeks</h2>
+      <p class="standfirst">Five sessions a week, one pattern at a time, each week building on the last. The course follows <em>your</em> progress, not the calendar &mdash; miss a week and you resume exactly where you stopped. Tap any day to preview it.</p>
+      <div id="progSummary"></div>
+      <div id="weekList"></div>
+      <div class="callout">
+        <p><strong>After session 120.</strong> The app switches to maintenance mode: mixed drills from every week, longer speaking turns, cycling through the phrasebook and scripts. It never runs out &mdash; the point stops being new material and becomes keeping the habit.</p>
+      </div>
+    </section>
+
+    <!-- ============ PATTERNS ============ -->
+    <section class="view" id="v-patterns" aria-labelledby="h-patterns">
+      <p class="eyebrow">The short list</p>
+      <h2 id="h-patterns">Twenty-four patterns that cause most of it</h2>
+      <p class="standfirst">Fluent-but-flawed English is rarely a thousand random errors. It's a couple of dozen habits repeating. Fix these and thousands of sentences correct themselves. Read each one out loud — <em>the wrong version too</em>, so your ear learns to catch it.</p>
+      <div id="patternList"></div>
+    </section>
+
+    <!-- ============ DRILLS ============ -->
+    <section class="view" id="v-drills" aria-labelledby="h-drills">
+      <p class="eyebrow" id="drillEyebrow">Corrections</p>
+      <h2 id="h-drills">The drill bank</h2>
+      <p class="standfirst">Say the fix out loud <em>before</em> you reveal the answer. Thinking it doesn't count — the gap between your brain and your mouth is the whole problem.</p>
+      <div class="filter-row" id="drillFilters"></div>
+      <div id="drillList"></div>
+    </section>
+
+    <!-- ============ PHRASEBOOK ============ -->
+    <section class="view" id="v-phrases" aria-labelledby="h-phrases">
+      <p class="eyebrow">Work situations</p>
+      <h2 id="h-phrases">The meeting phrasebook</h2>
+      <p class="standfirst">Meetings are repetitive. The same ten situations come round every week, so you can memorise the sentence and just swap the details. This is the fastest visible win: <em>learn the pattern once, sound fluent every standup.</em></p>
+      <div id="phraseList"></div>
+    </section>
+
+    <!-- ============ ROLEPLAY ============ -->
+    <section class="view" id="v-roleplay" aria-labelledby="h-roleplay">
+      <p class="eyebrow">Read aloud</p>
+      <h2 id="h-roleplay">Five scripts</h2>
+      <p class="standfirst">Your lines are marked in red. Read the whole script aloud, playing both people. Then read it again covering your lines and improvising them. This is called <em>shadowing</em>, and it is the single most effective thing on this page.</p>
+      <div id="scriptList"></div>
+    </section>
+
+    <!-- ============ WORDS ============ -->
+    <section class="view" id="v-words" aria-labelledby="h-words">
+      <p class="eyebrow">Collocations</p>
+      <h2 id="h-words">The word bank</h2>
+      <p class="standfirst">Not vocabulary — <em>combinations</em>. Native speakers don't pick words one at a time; they reach for whole chunks. "Make a decision", never "do a decision". Learning the chunk is what removes the hesitation.</p>
+      <div class="deck-meta">
+        <span id="deckPos">Card 1 / 1</span>
+        <span id="deckKnown">Known 0</span>
+      </div>
+      <div class="flash" id="flash">
+        <div class="term" id="fTerm">—</div>
+        <div class="mean hidden" id="fMean">—</div>
+        <div class="ex hidden" id="fEx">—</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="fFlip">Show meaning</button>
+        <button class="btn alt" id="fKnown">I can use this</button>
+        <button class="btn alt" id="fAgain">Show again later</button>
+      </div>
+      <h3 style="margin-top:44px;font-size:20px">Everything in the deck</h3>
+      <div class="wordgrid" id="wordGrid"></div>
+    </section>
+
+    <!-- ============ METHOD ============ -->
+    <section class="view" id="v-method" aria-labelledby="h-method">
+      <p class="eyebrow">How to use this</p>
+      <h2 id="h-method">The method</h2>
+      <p class="standfirst">You understand English well and speak it badly. That is not a knowledge problem, so more studying will not fix it. It's a <em>retrieval speed</em> problem, and it only responds to one thing: producing sentences out loud, every day, under mild time pressure.</p>
+
+      <div class="rule-block hot">
+        <span class="big-n">Rule one</span>
+        <h3>Everything out loud. No exceptions.</h3>
+        <p>Reading a correction silently feels like learning. It isn't. The sentence has to travel through your mouth or the habit doesn't change. If you're somewhere you can't speak, whisper. If you can't whisper, mouth the words.</p>
+      </div>
+
+      <div class="rule-block">
+        <span class="big-n">Rule two</span>
+        <h3>Fifteen minutes daily beats two hours on Sunday.</h3>
+        <p>Speech is motor memory, like typing. It's built by frequency, not duration. Fifteen minutes every day for a month will move you further than eight hours in one sitting.</p>
+      </div>
+
+      <div class="rule-block">
+        <span class="big-n">Rule three</span>
+        <h3>Finish the sentence, even when it's wrong.</h3>
+        <p>The habit that makes people sound weakest isn't bad grammar — it's stopping halfway, restarting, and trailing off. A confidently delivered flawed sentence sounds far better than a perfect one abandoned in the middle.</p>
+        <p>During the 90-second prompt, restarting is banned. Push through to the full stop.</p>
+      </div>
+
+      <div class="rule-block">
+        <span class="big-n">Rule four</span>
+        <h3>Record yourself once a week.</h3>
+        <p>Use your phone's voice recorder on the 90-second prompt. Don't listen straight away — listen the next day. You will hear your own repeated mistakes far more clearly than you can catch them live, and those are the patterns worth attacking.</p>
+      </div>
+
+      <div class="rule-block">
+        <span class="big-n">Rule five</span>
+        <h3>Steal sentences shamelessly.</h3>
+        <p>When a colleague says something that sounds smooth, write it down that day and use it within a week. Fluency is mostly a large collection of borrowed, pre-assembled phrases. Nobody builds every sentence from scratch.</p>
+      </div>
+
+      <div class="callout">
+        <p><strong>Follow the twenty-four weeks.</strong> Do not design your own schedule &mdash; open <b>Today</b> and do whatever it shows you. The course runs one pattern per week, five sessions per week, 120 sessions in total, and the speaking turn grows from ninety seconds to three minutes as you go. It tracks sessions completed, not dates, so a missed week costs you nothing except time. Each week also gives you one <b>mission</b>: a specific thing to do at work with real people. That is the part that actually converts practice into fluency.</p>
+      </div>
+
+      <div class="rule-block">
+        <span class="big-n">On pronunciation</span>
+        <h3>Two fixes worth more than an accent change.</h3>
+        <p><b>Slow down by about 20%.</b> Most people who feel weak in English speak faster to get the ordeal over with, which makes every error more audible and every pause more obvious. Slower speech sounds more senior, and buys you the half-second you need to pick the right word.</p>
+        <p><b>Finish your word endings.</b> Dropped endings — <i>walk<b>ed</b></i>, <i>work<b>s</b></i>, <i>ask<b>ed</b></i>, <i>project<b>s</b></i> — are what make grammar sound broken even when you chose the right form. Deliberately land the final consonant.</p>
+        <p>Do not spend energy on your accent. Clear Indian English is perfectly professional worldwide. Grammar, endings, and pace are what people actually notice.</p>
+      </div>
+
+      <div class="rule-block">
+        <span class="big-n">Where this page ends</span>
+        <h3>What to add outside it.</h3>
+        <p>This workbook covers production and correction. Two things it can't do for you: a real conversation partner, and hearing your own voice. Use any AI voice assistant for a 10-minute spoken conversation a few times a week, and your phone's recorder for the rest. Everything else is here.</p>
+      </div>
+
+      <div class="tail">
+        <span>Progress is stored in this browser only. Share the link freely — everyone gets their own streak.</span>
+        <button class="ghost" id="themeBtn2">Theme</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script src="data/patterns.js"></script>
+<script src="data/drills-1.js"></script>
+<script src="data/drills-2.js"></script>
+<script src="data/drills-3.js"></script>
+<script src="data/phrases-1.js"></script>
+<script src="data/phrases-2.js"></script>
+<script src="data/scripts-1.js"></script>
+<script src="data/scripts-2.js"></script>
+<script src="data/words-1.js"></script>
+<script src="data/words-2.js"></script>
+<script src="data/words-3.js"></script>
+<script src="data/prompts.js"></script>
+<script src="data/warmups.js"></script>
+<script src="data/course.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

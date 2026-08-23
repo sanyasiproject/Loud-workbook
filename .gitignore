@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+
+# nothing here should make Vercel think this is a Node project
+package-lock.json
+node_modules/
